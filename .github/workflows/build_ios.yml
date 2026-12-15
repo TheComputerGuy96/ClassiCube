@@ -20,6 +20,9 @@ jobs:
       - uses: actions/checkout@v5
       - name: Setup environment
         run: |
+          brew install gnu-sed
+          export _sdk_dir=/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS.sdk
+          sudo gsed -i --follow-symlinks 's/arm64/armv7-ios, arm64/' "${_sdk_dir}"/System/Library/Frameworks/*/*.tbd "${_sdk_dir}"/usr/lib/*.tbd
           echo "IOS_SDK_VERSION=''" >> "$GITHUB_ENV"
 
       - name: Compile iOS build
